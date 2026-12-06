@@ -37,6 +37,12 @@ if [ -e "${jars[0]}" ]; then
     else
         echo "HTTPS:      disabled"
     fi
+    sleep 3
+    if kill -0 $! 2>/dev/null; then
+        echo "Server is running."
+    else
+        echo "Server failed to start. Check the output above."
+    fi
 else
     echo "No jar file found. Please run setup.sh to build the project first."
 fi
