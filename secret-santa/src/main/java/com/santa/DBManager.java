@@ -50,7 +50,7 @@ public class DBManager {
         try (var conn = DriverManager.getConnection(URL);
             var ps = conn.prepareStatement(query)) {
             ps.setString(1, id);
-            System.out.println("Connection to SQLite has been established.");
+
             var rs = ps.executeQuery();
             if (rs.next()) {
                 data.put("EventID", Integer.toString(rs.getInt("EventID")));
@@ -71,7 +71,7 @@ public class DBManager {
 
         System.out.println(query);
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, EventData.get("EventID"));
             ps.setString(2, EventData.get("CreationDate"));
@@ -89,7 +89,7 @@ public class DBManager {
         String query = "SELECT * FROM User WHERE UserID = ?";
 
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, id);
             var rs = ps.executeQuery();
@@ -118,7 +118,7 @@ public class DBManager {
 
         ArrayList<Integer> users = new ArrayList<>();
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, eventId);
             var rs = ps.executeQuery();
@@ -139,7 +139,7 @@ public class DBManager {
 
         System.out.println(query);
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, UserData.get("EventID"));
             ps.setString(2, UserData.get("Email"));
@@ -157,7 +157,7 @@ public class DBManager {
         String query = "SELECT * FROM Events WHERE EventID = ?";
         ArrayList<Integer> events = new ArrayList<>();
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, id);
             var rs = ps.executeQuery();
@@ -176,7 +176,7 @@ public class DBManager {
     public static String AuthenticateUser(String email, String passwordHash) {
         String query = "SELECT UserID FROM User WHERE [Email ] = ? AND PasswordHash = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, email);
             ps.setString(2, passwordHash);
@@ -195,7 +195,7 @@ public class DBManager {
     public static boolean AuthenticateEvent(String eventId, String passwordHash) {
         String query = "SELECT EventId FROM Auth WHERE EventId = ? AND PwHash = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, eventId);
             ps.setString(2, passwordHash);
@@ -215,7 +215,7 @@ public class DBManager {
         String query1 = "DELETE FROM Tokens WHERE Token = ?";
         String query2 = "DELETE FROM UserToken WHERE Token = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps1 = conn.prepareStatement(query1);
             ps1.setString(1, tkn);
             ps1.executeUpdate();
@@ -232,7 +232,7 @@ public class DBManager {
         // Insert event authentication
         String query = "INSERT INTO Auth (EventId, PwHash) VALUES (?, ?)";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, eventId);
             ps.setString(2, passwordHash);
@@ -247,7 +247,7 @@ public class DBManager {
         // Insert a new token
         String query = "INSERT INTO Tokens (Token, EventId, Created) VALUES (?, ?, ?)";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, token);
             ps.setString(2, eventId);
@@ -262,7 +262,7 @@ public class DBManager {
     public static void InsertUserToken(String userId, String token) {
         String query = "INSERT INTO UserToken (UserId, Token) VALUES (?, ?)";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, userId);
             ps.setString(2, token);
@@ -277,7 +277,7 @@ public class DBManager {
         // Verify an event token
         String query = "SELECT EventId FROM Tokens WHERE Token = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, token);
             var rs = ps.executeQuery();
@@ -296,7 +296,7 @@ public class DBManager {
         // Verify a user token
         String query = "SELECT UserId FROM UserToken WHERE Token = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, token);
             var rs = ps.executeQuery();
@@ -322,7 +322,7 @@ public class DBManager {
         String query = "SELECT COUNT(*) FROM User WHERE EventID = ?";
         int count = 0;
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, EventId);
             var rs = ps.executeQuery();
@@ -344,7 +344,7 @@ public class DBManager {
         // Clean up events that are older than 14 days
         String query = "SELECT EventID, CreationDate FROM Events";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var stmt = conn.createStatement();
             var rs = stmt.executeQuery(query);
 
@@ -369,7 +369,7 @@ public class DBManager {
         ArrayList<String> toPurge = new ArrayList<>();
         String query = "SELECT Token, Created FROM Tokens";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var stmt = conn.createStatement();
             var rs = stmt.executeQuery(query);
 
@@ -419,7 +419,6 @@ public class DBManager {
         // Get the user ID by email
         String query = "SELECT UserID FROM User WHERE [Email ] = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
             var ps = conn.prepareStatement(query);
             ps.setString(1, email);
             var rs = ps.executeQuery();
@@ -509,7 +508,7 @@ public static String getUserName(String userId) {
         // Check if an email is already taken by another user in the same event
         String query = "SELECT COUNT(*) FROM User WHERE [Email ] = ? AND EventID = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, email);
             ps.setString(2, eventId);
@@ -528,7 +527,7 @@ public static String getUserName(String userId) {
         // Get the event ID for a user
         String query = "SELECT EventID FROM User WHERE UserID = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, userId);
             var rs = ps.executeQuery();
@@ -548,7 +547,7 @@ public static String getUserName(String userId) {
         // Deauthenticate a user by removing their token
         String query = "DELETE FROM UserToken WHERE UserId = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, userId);
             ps.executeUpdate();
@@ -561,7 +560,7 @@ public static String getUserName(String userId) {
         // Deauthenticate an event by removing its tokens
         String query = "DELETE FROM Tokens WHERE EventId = ?";
         try (var conn = DriverManager.getConnection(URL)) {
-            System.out.println("Connection to SQLite has been established.");
+
             var ps = conn.prepareStatement(query);
             ps.setString(1, eventId);
             ps.executeUpdate();
