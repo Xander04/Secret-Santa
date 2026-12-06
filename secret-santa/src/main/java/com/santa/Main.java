@@ -108,8 +108,8 @@ public class Main {
         app.get("/presentation-data", ctx -> {
             String id = ctx.queryString();
 
-            String tkn = DBManager.AuthVerifyUserToken(ctx.cookie("Auth"));
-            if (tkn == null || !tkn.equals(id)) {
+            String eventId = DBManager.AuthVerifyEventToken(ctx.cookie("Auth"));
+            if (eventId == null || !eventId.equals(id)) {
                 ctx.status(HttpStatus.FORBIDDEN);
                 return;
             }
