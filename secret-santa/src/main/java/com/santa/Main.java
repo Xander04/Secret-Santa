@@ -111,6 +111,7 @@ public class Main {
             String tkn = DBManager.AuthVerifyUserToken(ctx.cookie("Auth"));
             if (tkn == null || !tkn.equals(id)) {
                 ctx.status(HttpStatus.FORBIDDEN);
+                return;
             }
 
             ctx.header("giftContent", DBManager.getPresJson(id));
@@ -135,7 +136,7 @@ public class Main {
             if (ValidateEventID(data.get("EventID"))) {
                 DBManager.updateGiftDescription(ctx.formParam("UserID"), ctx.formParam("gift"));
 
-                ctx.html("Done!");
+                ctx.status(HttpStatus.OK);
             } else {
                 ctx.html("Event Not Found!");
             }

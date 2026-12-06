@@ -6,13 +6,34 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class DBManager {
 
-    private static final String URL = "jdbc:sqlite:secret-santa/src/main/resources/db/secret-santa.db";
+    private static final Path DB_PATH =
+        Path.of(System.getProperty("santa.db", "data/secret-santa.db")).toAbsolutePath();
+    private static final String URL = "jdbc:sqlite:" + DB_PATH;
+
+    static {
+        try {
+            Files.createDirectories(DB_PATH.getParent());
+            if (Files.notExists(DB_PATH)) {
+                try (InputStream in = DBManager.class.getResourceAsStream("/db/secret-santa.db")) {
+                    if (in == null) throw new IllegalStateException("Template DB missing from jar");
+                    Files.copy(in, DB_PATH);
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
 
     public static HashMap<String, String> readEvent(String id) {
         HashMap<String, String> data = new HashMap<>();
@@ -42,7 +63,7 @@ public class DBManager {
         try (var conn = DriverManager.getConnection(URL)) {
             System.out.println("Connection to SQLite has been established.");
             var stmt = conn.createStatement();
-            stmt.executeQuery(query);
+            stmt.executeUpdate(query);
 
         } catch (SQLException e) {
             System.out.println(e.getMessage());
