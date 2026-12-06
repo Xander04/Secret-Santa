@@ -2,6 +2,7 @@ package com.santa;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import io.javalin.http.HttpStatus;
 
 public class Presentation implements Handler{
 
@@ -9,6 +10,10 @@ public class Presentation implements Handler{
     public void handle(Context context) {
 
         String id = context.queryString();
+        if (id == null || !id.matches("\\d{4}")) {
+            context.status(HttpStatus.BAD_REQUEST).result("Bad request");
+            return;
+        }
 
         if(Helper.Authenticate(context)) {
 
@@ -78,7 +83,7 @@ public class Presentation implements Handler{
             </div>
         </body>
     </html>
-                """,id,  DBManager.getEventSummary(id).get("EventName"), id, id, id, DBManager.getEventSummary(id).get("EventName"));
+                """,id,  Helper.esc(DBManager.getEventSummary(id).get("EventName")), id, id, id, Helper.esc(DBManager.getEventSummary(id).get("EventName")));
 
             context.html(html);
         }

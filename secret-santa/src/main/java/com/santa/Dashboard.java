@@ -9,12 +9,17 @@ import static com.santa.DBManager.getSecretSanta;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import io.javalin.http.HttpStatus;
 
 public class Dashboard implements Handler{
     
     @Override
     public void handle(Context context) throws Exception {
         String id = context.queryString();
+        if (id == null || !id.matches("\\d{4}")) {
+            context.status(HttpStatus.BAD_REQUEST).result("Bad request");
+            return;
+        }
         
         if (Helper.Authenticate(context)) {
 
@@ -31,7 +36,7 @@ public class Dashboard implements Handler{
                 sb.append("<tr><th>Name</th><th>Assigned</th></tr>\n");
                 for (int userId : userIds) {
                     java.util.HashMap<String, String> userInfo = readUser(Integer.toString(userId));
-                    String name = userInfo.getOrDefault("Name", "(no name)");
+                    String name = Helper.esc(userInfo.getOrDefault("Name", "(no name)"));
                     String receiverId = getSecretSanta(Integer.toString(userId));
                     boolean assigned = receiverId != null && !receiverId.equals("-1");
                     String checked = assigned ? "checked" : "";
@@ -124,7 +129,7 @@ public class Dashboard implements Handler{
             </div>
         </body>
     </html>
-            """, eventSummary.get("EventName"), id, id, id, eventSummary.get("UserCount"), id, participantsHtml);
+            """, Helper.esc(eventSummary.get("EventName")), id, id, id, Helper.esc(eventSummary.get("UserCount")), id, participantsHtml);
 
             context.html(html);
         }

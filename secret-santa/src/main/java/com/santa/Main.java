@@ -28,6 +28,12 @@ public class Main {
     public static final String JS_DIR = "com/santa/JS/";
     public static final String IMG_DIR = "com/santa/IMG/";
 
+    private static boolean sslEnabled = false;
+
+     static void setAuthCookie(io.javalin.http.Context ctx, String token) {   // new
+        ctx.header("Set-Cookie", "Auth=" + token + "; Path=/; HttpOnly; SameSite=Lax"
+                + (sslEnabled ? "; Secure" : ""));
+     }
     public static void main(String[] args) {
         JSONObject serv_config;
         try (Scanner scr = new Scanner(new FileReader("config.json"))) {
@@ -51,8 +57,8 @@ public class Main {
         final int SSL_PORT = serv_config.getInt("ssl_port");
         final String HOSTNAME = serv_config.getString("hostname");
         final String SSL_DIR = serv_config.getString("ssl_cert_dir");
-        final boolean SSL_ENABLED = serv_config.getBoolean("ssl_enabled");
-
+        sslEnabled = serv_config.getBoolean("ssl_enabled");
+        final boolean SSL_ENABLED = sslEnabled;
 
         Javalin app = Javalin.create(config -> {
             // Add static files
@@ -95,6 +101,8 @@ public class Main {
     }
 
     public static void configureRoutes(Javalin app) {
+
+
         // Configure GET routes
         app.get("/", new Index());
         app.get("/Dashboard", new Dashboard());
@@ -114,7 +122,7 @@ public class Main {
                 return;
             }
 
-            ctx.header("giftContent", DBManager.getPresJson(id));
+            ctx.contentType("application/json").result(DBManager.getPresJson(id));
             ctx.status(HttpStatus.OK);
         });
 
@@ -150,7 +158,7 @@ public class Main {
                 System.out.println(ctx.formParam("tokenise"));
                 String tkn = Helper.generateNewToken();
                 InsertToken(EventId, tkn);
-                ctx.cookie("Auth", tkn);
+                setAuthCookie(ctx, tkn);
                 ctx.redirect("/Dashboard?" + EventId);
             } else {
                 ctx.status(HttpStatus.FORBIDDEN);
@@ -180,7 +188,7 @@ public class Main {
 
                 String tkn = Helper.generateNewToken();
                 InsertToken(id, tkn);
-                ctx.cookie("Auth", tkn);
+                setAuthCookie(ctx, tkn);
                 ctx.redirect("/Dashboard?" + id);
             } catch (TimeoutException e) {
                 ctx.status(HttpStatus.LOOP_DETECTED);
@@ -231,7 +239,7 @@ public class Main {
             if (id != null) {
                 String tkn = Helper.generateNewToken();
                 InsertUserToken(id, tkn);
-                ctx.cookie("Auth", tkn);
+                setAuthCookie(ctx, tkn);
                 ctx.status(HttpStatus.OK);
                 ctx.redirect("/user?" + id);
             } else {
@@ -249,7 +257,7 @@ public class Main {
             String id = getUserIdByEmail(data.get("Email"));
             String tkn = Helper.generateNewToken();
             InsertUserToken(id, tkn);
-            ctx.cookie("Auth", tkn);
+            setAuthCookie(ctx, tkn);
             ctx.status(HttpStatus.OK);
             ctx.redirect("/user?" + id);
         });

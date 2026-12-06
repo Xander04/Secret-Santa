@@ -4,6 +4,7 @@ import java.util.HashMap;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import io.javalin.http.HttpStatus;
 
 public class Participant implements Handler {
     @Override
@@ -68,7 +69,7 @@ public class Participant implements Handler {
                 </aside>
                 <aside class="login_left" id = "Log in">
                     <div class="formstyle">
-                    """, details.get("EventName"), details.get("EventDescription"));
+                    """, Helper.esc(details.get("EventName")), Helper.esc(details.get("EventDescription")));
                     System.out.println(DBManager.getSecretSanta(UserId));
                             if (DBManager.getSecretSanta(UserId) != null) {
                                 html += String.format("""
@@ -82,7 +83,7 @@ public class Participant implements Handler {
                                     <div class="loginBreak2"> </div>
                                     <button>Submit</button><br>
                                 </form>
-                                """, DBManager.getUserName(DBManager.getSecretSanta(UserId)), UserId, EventId);
+                                """, Helper.esc(DBManager.getUserName(DBManager.getSecretSanta(UserId))), UserId, EventId);
                             }
                             else {
                             html += String.format("""

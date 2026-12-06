@@ -9,12 +9,17 @@ import static com.santa.DBManager.readUser;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import io.javalin.http.HttpStatus;
 
 public class Report implements Handler {
 
     @Override
     public void handle(Context context) throws Exception {
         String eventId = context.queryString();
+        if (eventId == null || !eventId.matches("\\d{4}")) {
+            context.status(HttpStatus.BAD_REQUEST).result("Bad request");
+            return;
+        }
 
         if (Helper.Authenticate(context)) {
 
@@ -69,7 +74,7 @@ public class Report implements Handler {
                             <h1> Gift Report </h1>
                             </center>
                             
-                """, eventSummary.get("EventName"), eventId, eventId, eventId, eventSummary.get("UserCount"));
+                """, Helper.esc(eventSummary.get("EventName")), eventId, eventId, eventId, Helper.esc(eventSummary.get("UserCount")));
 
             if (!userIds.isEmpty()) {
                 html += """
@@ -95,7 +100,7 @@ public class Report implements Handler {
                                 <td> %s </td>
                                 <td class="deleteButton"> <button type="button" class="deleteButton" onclick="deleteEvent('%s', '%s')">&#128465 </button> </td>
                             </tr>
-                            """, userInfo.get("UserID"), userInfo.get("UserID"), userInfo.get("UserID"), userInfo.get("UserID"), userInfo.get("UserID"), userInfo.get("Name"), DBManager.getUserName(userInfo.get("RecieverID")), userInfo.get("GiftDescription"), userInfo.get("EventID"), userInfo.get("UserID"));
+                            """, userInfo.get("UserID"), userInfo.get("UserID"), userInfo.get("UserID"), userInfo.get("UserID"), userInfo.get("UserID"), Helper.esc(userInfo.get("Name")), Helper.esc(DBManager.getUserName(userInfo.get("RecieverID"))), Helper.esc(userInfo.get("GiftDescription")), userInfo.get("EventID"), userInfo.get("UserID"));
                 }
                 html += """
                             </table>

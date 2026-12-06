@@ -4,12 +4,17 @@ import java.util.HashMap;
 
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
+import io.javalin.http.HttpStatus;
 
 public class ParticipantLogin implements Handler {
 
     @Override
     public void handle(Context context) throws Exception {
         String id = context.queryParam("EventId");
+        if (id == null || !id.matches("\\d{4}")) {
+            context.status(HttpStatus.BAD_REQUEST).result("Bad request");
+            return;
+        }
         HashMap<String, String> details = DBManager.getEventSummary(id);
         if (id == "" || details.get("EventName") == null) {
             context.redirect("/");
@@ -82,7 +87,7 @@ public class ParticipantLogin implements Handler {
             </div>
         </body>
     </html>
-    """, details.get("EventName"), details.get("EventDescription"), id);
+    """, Helper.esc(details.get("EventName")), Helper.esc(details.get("EventDescription")), id);
 
         context.html(html);
     }

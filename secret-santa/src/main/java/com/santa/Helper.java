@@ -55,4 +55,20 @@ public class Helper {
             
         return hashstr;
     }
+
+    public static String esc(String s) {
+    if (s == null) return "";
+    StringBuilder sb = new StringBuilder(s.length() + 16);
+    for (char c : s.toCharArray()) {
+        switch (c) {
+            case '&'  -> sb.append("&amp;");
+            case '<'  -> sb.append("&lt;");
+            case '>'  -> sb.append("&gt;");
+            case '"'  -> sb.append("&quot;");
+            case '\'' -> sb.append("&#x27;");
+            default   -> sb.append(c);
+        }
+    }
+    return sb.toString();
+}
 }
