@@ -136,7 +136,7 @@ public class Main {
             if (ValidateEventID(data.get("EventID"))) {
                 DBManager.updateGiftDescription(ctx.formParam("UserID"), ctx.formParam("gift"));
 
-                ctx.status(HttpStatus.OK);
+                ctx.status(HttpStatus.NO_CONTENT);
             } else {
                 ctx.html("Event Not Found!");
             }
