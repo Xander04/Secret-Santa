@@ -29,7 +29,7 @@ SSL_ENABLED=$(get_config ssl_enabled false)
 jars=( secret-santa*.jar )
 
 if [ -e "${jars[0]}" ]; then
-    java -jar "${jars[0]}" &
+    nohup java -jar "${jars[0]}" > server.log 2>&1 &
     echo "Server Started (PID $!)."
     echo "HTTP port:  $HTTP_PORT"
     if [ "$SSL_ENABLED" = "true" ]; then
