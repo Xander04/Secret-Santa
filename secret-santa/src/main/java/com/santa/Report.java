@@ -120,7 +120,7 @@ public class Report implements Handler {
             </aside>
 
             <div class="foot1">
-            &copy; Xander Dundon 2025
+            &copy; Zoe Dundon 2025
             </div>
         </body>
     </html>

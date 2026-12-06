@@ -56,7 +56,7 @@ public class Index implements Handler{
         
 
             <div class="foot1">
-            &copy; Xander Dundon 2025
+            &copy; Zoe Dundon 2025
             </div>
         </body>
     </html>
